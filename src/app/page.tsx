@@ -1,69 +1,71 @@
-import Image from "next/image";
+import Link from "next/link";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <main className="relative isolate flex min-h-screen flex-col overflow-hidden bg-slate-950 text-white">
+      <div className="absolute inset-x-0 top-0 -z-10 h-96 bg-[radial-gradient(circle_at_top,_rgba(56,189,248,0.2),_transparent_65%)]" />
+
+      <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-6 lg:px-8">
+        <Link className="text-lg font-semibold tracking-tight" href="/">
+          Repwise
+        </Link>
+        <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-slate-300">
+          Starter template
+        </span>
+      </header>
+
+      <section className="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-6 py-20 lg:px-8">
+        <div className="max-w-3xl">
+          <p className="mb-6 text-sm font-semibold uppercase tracking-[0.24em] text-sky-300">
+            A clean place to begin
           </p>
+          <h1 className="text-5xl font-semibold tracking-tight text-balance sm:text-7xl">
+            Build your next idea with a clear foundation.
+          </h1>
+          <p className="mt-8 max-w-2xl text-lg leading-8 text-slate-300 sm:text-xl">
+            This simple Next.js starter is ready for your main project. Replace
+            this screen with your product experience and keep the foundation
+            focused as you grow.
+          </p>
+          <div className="mt-10 flex flex-col gap-4 sm:flex-row">
+            <a
+              className="rounded-full bg-sky-400 px-6 py-3 text-center text-sm font-semibold text-slate-950 transition hover:bg-sky-300"
+              href="#next-step"
+            >
+              Start building
+            </a>
+            <a
+              className="rounded-full border border-white/15 px-6 py-3 text-center text-sm font-semibold text-white transition hover:border-white/30 hover:bg-white/5"
+              href="https://nextjs.org/docs"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Read the Next.js docs
+            </a>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <div
+          id="next-step"
+          className="mt-24 grid max-w-4xl gap-4 border-t border-white/10 pt-8 sm:grid-cols-3"
+        >
+          {[
+            ["App Router", "Modern routing and layouts are ready to extend."],
+            ["TypeScript", "Safer code with a strong starting point for your team."],
+            ["Tailwind CSS", "Fast, responsive styling without a heavy design system."],
+          ].map(([title, description]) => (
+            <div key={title}>
+              <h2 className="font-semibold text-white">{title}</h2>
+              <p className="mt-2 text-sm leading-6 text-slate-400">{description}</p>
+            </div>
+          ))}
         </div>
-      </main>
-    </div>
+      </section>
+
+      <footer className="mx-auto w-full max-w-6xl px-6 py-6 text-sm text-slate-500 lg:px-8">
+        Edit <code className="text-slate-300">src/app/page.tsx</code> to make
+        this screen your own.
+      </footer>
+    </main>
   );
 }
